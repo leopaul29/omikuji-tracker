@@ -59,7 +59,8 @@ export function OmikujiForm({ id }: { id?: number }) {
     try {
       const saved = await saveOmikuji({ id, shrine, location, drawnAt, rank, notes, photo, predictions: rows });
       navigator.storage?.persist?.(); // ask the browser not to evict the diary
-      replace(`/o/${saved}`);
+      if (id) history.back(); // back to the detail entry instead of stacking a duplicate
+      else replace(`/o/${saved}`);
     } catch (err) {
       setError(`Save failed: ${(err as Error).message}`);
       setBusy(false);
