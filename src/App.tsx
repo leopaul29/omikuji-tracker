@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { RANKS, daysSince, db, deleteOmikuji, toggleFulfilled, type Omikuji, type Prediction } from './db';
+import { BackupScreen } from './BackupScreen';
 import { OmikujiForm } from './OmikujiForm';
 import { go, replace, useRoute } from './router';
 import { usePhotoUrl } from './usePhoto';
@@ -19,6 +20,7 @@ export default function App() {
     <div className="app">
       <main>
         {route === '/new' ? <OmikujiForm />
+          : route === '/backup' ? <BackupScreen />
           : edit ? <OmikujiForm key={edit[1]} id={Number(edit[1])} />
           : detail ? <Detail id={Number(detail[1])} />
           : tab === 'predictions' ? <Predictions />
@@ -41,7 +43,10 @@ function Journal() {
   if (!list || !preds) return null;
   return (
     <>
-      <h1>御籤 Journal</h1>
+      <div className="row between">
+        <h1>御籤 Journal</h1>
+        <a className="btn ghost" href="#/backup">Backup</a>
+      </div>
       {list.length === 0 && (
         <div className="empty">
           <p>No omikuji yet.</p>
