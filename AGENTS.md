@@ -10,6 +10,7 @@ Product spec, decisions and roadmap live in the second-brain repo (`active/omiku
 - Dexie 4 over IndexedDB (`src/db.ts`): tables `omikuji`, `predictions`, `photos` (photo blobs, ~1600 px JPEG from `src/photo.ts`).
 - `dexie-react-hooks` `useLiveQuery` for reactive reads; all multi-table writes go through `saveOmikuji` / `deleteOmikuji` transactions.
 - Hash routing (`src/router.ts`) so any static host works.
+- PWA: `public/manifest.webmanifest` + `public/sw.js` (registered in production only). Pages are network first, hashed assets cache first; the install step precaches `/` and the assets it links.
 - Backup (`src/backup.ts`): `.zip` with `data.json` + `photos/`; import validates the whole file before a single all-or-nothing replace. Bump `FORMAT` when the manifest shape changes.
 
 ## Rules
